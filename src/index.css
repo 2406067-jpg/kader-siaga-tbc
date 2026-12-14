@@ -1,0 +1,19 @@
+﻿@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root { color-scheme: light; }
+:root.dark { color-scheme: dark; }
+html, body, #root { min-height: 100%; }
+html, body { margin: 0; padding: 0; overflow-x: hidden; width: 100%; }
+body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+* { box-sizing: border-box; }
+img, video { max-width: 100%; height: auto; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fade { animation: fadeSlide .28s ease-out; }
+@keyframes posterProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.poster-progress-fill { transform-origin: left; animation-name: posterProgress; animation-timing-function: linear; animation-fill-mode: forwards; }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }

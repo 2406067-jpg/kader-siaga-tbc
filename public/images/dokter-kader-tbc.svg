@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" fill="none">
+  <defs>
+    <linearGradient id="coat" x1="118" y1="110" x2="242" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D5F5EE"/>
+    </linearGradient>
+    <linearGradient id="scrub" x1="145" y1="136" x2="215" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D9488"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="lung" x1="148" y1="198" x2="212" y2="256" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#CCFBF1"/>
+      <stop offset="1" stop-color="#5EEAD4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(180 300) rotate(90) scale(110 150)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#99F6E4" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#99F6E4" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#064E3B" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <style>
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
+    @keyframes breathe { 0%, 100% { transform: scale(0.96); } 50% { transform: scale(1.04); } }
+    @keyframes pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+    .float { animation: float 5s ease-in-out infinite; transform-origin: 180px 260px; }
+    .lungs { animation: breathe 3.6s ease-in-out infinite; transform-origin: 180px 226px; }
+    .pulse { animation: pulse 2s ease-in-out infinite; }
+  </style>
+  <ellipse cx="180" cy="300" rx="140" ry="92" fill="url(#glow)" filter="url(#soft)"/>
+  <g class="float" filter="url(#shadow)">
+    <path d="M132 326h37l4 66h-31z" fill="#0F766E" opacity="0.92"/>
+    <path d="M191 326h37l-10 66h-31z" fill="#0D9488" opacity="0.92"/>
+    <path d="M118 178c0-38 28-68 62-68s62 30 62 68v152H118V178z" fill="url(#coat)"/>
+    <path d="M145 178c0-24 16-42 35-42s35 18 35 42v152h-70V178z" fill="url(#scrub)"/>
+    <path d="M180 110l-28 68 28 26 28-26-28-68z" fill="#F8FAFC"/>
+    <path d="M180 118v86" stroke="#99F6E4" stroke-width="3" stroke-linecap="round"/>
+    <rect x="166" y="82" width="28" height="40" rx="12" fill="#F1C7A5"/>
+    <ellipse cx="180" cy="70" rx="44" ry="48" fill="#F6D3B4"/>
+    <path d="M137 68c0-31 19-50 43-50s43 19 43 50c0-12-10-20-21-22-9-2-15-8-17-16-8 14-24 18-39 21-6 1-9 5-9 17z" fill="#134E4A"/>
+    <circle cx="164" cy="70" r="3" fill="#134E4A"/>
+    <circle cx="196" cy="70" r="3" fill="#134E4A"/>
+    <path d="M168 88c8 7 16 7 24 0" stroke="#B45309" stroke-width="3" stroke-linecap="round"/>
+    <path d="M158 142c-8 28 2 50 22 54 20 4 32-12 30-34" stroke="#0F766E" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="210" cy="162" r="10" fill="#0D9488" stroke="#CCFBF1" stroke-width="4"/>
+    <path d="M126 196c-18 24-16 54 6 70l26-18" stroke="url(#coat)" stroke-width="24" stroke-linecap="round"/>
+    <path d="M234 196c18 24 16 54-6 70l-26-18" stroke="url(#coat)" stroke-width="24" stroke-linecap="round"/>
+    <g class="lungs">
+      <path d="M180 198c-8-14-26-14-32 0-7 16-8 40-1 54 5 10 16 12 23 4 6-7 8-18 10-32z" fill="url(#lung)"/>
+      <path d="M180 198c8-14 26-14 32 0 7 16 8 40 1 54-5 10-16 12-23 4-6-7-8-18-10-32z" fill="url(#lung)"/>
+      <path d="M180 178v34m0 0l-12 12m12-12l12 12" stroke="#0F766E" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <rect x="222" y="178" width="34" height="24" rx="8" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="2"/>
+    <path d="M231 190h16" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g class="pulse" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round">
+    <path d="M40 250h24l8-14 10 28 9-14h25"/>
+    <circle cx="318" cy="104" r="5" fill="#5EEAD4" stroke="none"/>
+    <circle cx="54" cy="122" r="4" fill="#5EEAD4" stroke="none"/>
+  </g>
+</svg>
